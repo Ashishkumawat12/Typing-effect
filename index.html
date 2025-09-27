@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Typing Effect</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            padding: 30px;
+        }
+
+        .typewrap {
+            font-size: 28px;
+            border-right: 2px solid #000;
+            display: inline-block;
+            padding-right: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="typewrap" id="type"></div>
+
+    <script>
+        const messages = [
+            'Hello, visitor!',
+            'Main dynamic text hoon.',
+            'JavaScript se animate kiya gaya.',
+            'Aap bhi isse customize kar sakte ho.'
+        ];
+        const el = document.getElementById('type');
+
+        let msgIndex = 0;
+        let charIndex = 0;
+        let typing = true;
+
+        function step() {
+            const current = messages[msgIndex];
+            if (typing) {
+                el.textContent = current.slice(0, charIndex + 1);
+                charIndex++;
+                if (charIndex === current.length) {
+                    typing = false;
+                    setTimeout(step, 1000); // pause at end
+                    return;
+                }
+            } else {
+                // delete effect
+                el.textContent = current.slice(0, charIndex - 1);
+                charIndex--;
+                if (charIndex === 0) {
+                    typing = true;
+                    msgIndex = (msgIndex + 1) % messages.length;
+                }
+            }
+            setTimeout(step, typing ? 100 : 40); // type slower, delete faster
+        }
+
+        step();
+    </script>
+</body>
+
+</html>
